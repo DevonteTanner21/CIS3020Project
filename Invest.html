@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Invest in Players | NBA 2K Virtual Investor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body data-page="invest">
+  <header class="site-header">
+    <div class="logo">NBA 2K Virtual Investor</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="invest.html" class="active">Invest</a>
+      <a href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero small-hero">
+      <h1>Pick Your Players</h1>
+      <p>
+        Choose which NBA 2K players you think will perform well and decide how much 
+        virtual money to put on them. It's all fake currency so don't worry about 
+        losing real money - this is just for fun and bragging rights.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Available Players</h2>
+      <p>
+        Prices are based on each player's overall rating and how popular they are. 
+        I tried to make the prices somewhat realistic but honestly I just kinda 
+        guessed at what made sense. The higher rated players cost more obviously.
+      </p>
+      <table class="data-table" id="playersTable">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Team</th>
+            <th>Overall</th>
+            <th>Price per Share ($)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Filled by app.js -->
+        </tbody>
+      </table>
+      <p class="note">
+        Note: Player data is mock data for now. If I can find a good API I'll 
+        update this to use real stats later.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Make Your Investment</h2>
+      <p>
+        Fill out the form below to add a player to your portfolio. You can invest 
+        in the same player multiple times if you want - the shares will just add up.
+      </p>
+      <form id="investForm" class="form-grid">
+        <label>
+          Pick a Player
+          <select id="playerSelect" required>
+            <option value="">-- Select a player --</option>
+          </select>
+        </label>
+
+        <label>
+          How Many Shares?
+          <input
+            type="number"
+            id="sharesInput"
+            min="1"
+            step="1"
+            placeholder="e.g., 10"
+            required
+          />
+        </label>
+
+        <label>
+          Budget (max you want to spend)
+          <input
+            type="number"
+            id="budgetInput"
+            min="1"
+            step="1"
+            placeholder="e.g., 500"
+            required
+          />
+        </label>
+
+        <button type="submit" class="btn primary">Add to Portfolio</button>
+      </form>
+
+      <p id="investMessage" class="status-message"></p>
+      
+      <p class="help-text">
+        The form will calculate the total cost based on shares × price. If it's 
+        over your budget it should show an error - at least that's how it's supposed 
+        to work. Let me know if you find any bugs.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Reminder: This is all virtual currency for a class project. Not real investing 
+      advice and definitely not real money!
+    </p>
+  </footer>
+</body>
+</html>

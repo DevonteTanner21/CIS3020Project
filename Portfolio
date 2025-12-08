@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio | NBA 2K Virtual Investor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body data-page="portfolio">
+  <header class="site-header">
+    <div class="logo">NBA 2K Virtual Investor</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="invest.html">Invest</a>
+      <a href="portfolio.html" class="active">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero small-hero">
+      <h1>My Portfolio</h1>
+      <p>
+        Here's all the players you've invested in and how your picks are doing. 
+        The ROI percentages show if your investments went up or down - basically 
+        whether you made good choices or not.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Overall Stats</h2>
+      <p>
+        This shows your total investment vs. current value. Keep in mind the ROI 
+        calculation might be a bit off since I'm still working on getting the math 
+        exactly right. If you notice any weird numbers let me know.
+      </p>
+      <div class="portfolio-summary">
+        <div>
+          <span class="label">Total Invested:</span>
+          <span id="totalInvested">$0.00</span>
+        </div>
+        <div>
+          <span class="label">Current Value:</span>
+          <span id="totalValue">$0.00</span>
+        </div>
+        <div>
+          <span class="label">ROI:</span>
+          <span id="totalRoi">0%</span>
+        </div>
+      </div>
+      <p class="note">
+        Note: Since this uses mock data, the values don't actually change over time 
+        yet. That's something I want to add once I get real player stats working.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Your Investments</h2>
+      <p>
+        Each row shows a player you invested in, how many shares you bought, and 
+        whether that investment is doing well or not. You can invest in the same 
+        player multiple times and it'll show the total here.
+      </p>
+      <table class="data-table" id="portfolioTable">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Shares</th>
+            <th>Amount Invested</th>
+            <th>Current Value</th>
+            <th>ROI %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Filled by app.js -->
+        </tbody>
+      </table>
+      <p id="portfolioEmpty" class="status-message hidden">
+        You haven't made any investments yet. Head over to the
+        <a href="invest.html">Invest page</a> to pick some players and get started!
+      </p>
+      <p class="help-text">
+        The table data is saved in your browser's LocalStorage, so it'll stick around 
+        even if you close the tab. But if you clear your browser data it'll be gone - 
+        that's one reason why I want to add a real database eventually.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Devonte A. Tanner &mdash; CIS 3020 &mdash; Fall 2024</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,287 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* Using system fonts because I didn't want to deal with loading Google Fonts */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #0b0c10;
+  color: #f5f7fa;
+}
+
+/* Main container */
+.container {
+  width: 95%;
+  max-width: 1100px;
+  margin: 0 auto 3rem auto;
+}
+
+/* ========================================
+   Header and Navigation
+   ======================================== */
+
+.site-header {
+  background: #111827;
+  border-bottom: 1px solid #1f2933;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.5rem;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  /* Wanted to add a logo image here but ran out of time */
+}
+
+.nav a {
+  color: #d1d5db;
+  margin-left: 1rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #ffffff;
+  border-bottom: 2px solid #f97316;
+  padding-bottom: 2px;
+  /* The border-bottom looks better than background color for active state */
+}
+
+/* ========================================
+   Hero Sections
+   ======================================== */
+
+.hero {
+  padding: 2.5rem 0 1.5rem 0;
+  text-align: left;
+}
+
+.small-hero {
+  padding-top: 1.75rem;
+  /* Used on invest and portfolio pages - didn't need as much space */
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero p {
+  max-width: 640px;
+  line-height: 1.5;
+}
+
+.hero .subtitle {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.hero-actions {
+  margin: 1.25rem 0;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px; /* Makes them fully rounded */
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-size: 0.95rem;
+  /* Should probably add a transition here for smoother hover effects */
+}
+
+.btn.primary {
+  background: #f97316;
+  color: #111827;
+  font-weight: 600;
+}
+
+.btn.ghost {
+  border-color: #4b5563;
+  color: #e5e7eb;
+  margin-left: 0.75rem;
+}
+
+/* Note: The ghost button could use a hover effect but it looks okay for now */
+
+/* ========================================
+   Cards
+   ======================================== */
+
+.card,
+.card-grid .card {
+  background: #111827;
+  border-radius: 0.75rem;
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid #1f2933;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+/* Card grid layout - for the home page sections */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* CSS Grid is way easier than I thought it would be */
+
+/* ========================================
+   Tables
+   ======================================== */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid #1f2933;
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+}
+
+.data-table th {
+  background: #020617;
+  font-weight: 600;
+}
+
+/* The table styling is pretty basic but it's readable which is what matters */
+
+/* ========================================
+   Forms
+   ======================================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-gap: 1rem;
+  margin-top: 1rem;
+}
+
+label {
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+input,
+select {
+  padding: 0.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid #374151;
+  background: #020617;
+  color: #f9fafb;
+}
+
+/* Forms are annoying to style - these look decent enough though */
+/* TODO: Add focus states to make it more obvious which field is active */
+
+/* ========================================
+   Portfolio Page Specific
+   ======================================== */
+
+.portfolio-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+}
+
+.portfolio-summary .label {
+  display: block;
+  font-size: 0.82rem;
+  color: #9ca3af;
+}
+
+.portfolio-summary span:last-child {
+  font-weight: 600;
+  /* This makes the actual numbers stand out more */
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.status-message {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+.status-message.hidden {
+  display: none;
+}
+
+/* Added these for the empty portfolio state and form messages */
+
+.note {
+  font-size: 0.88rem;
+  color: #9ca3af;
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+.help-text {
+  font-size: 0.88rem;
+  color: #9ca3af;
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.site-footer {
+  border-top: 1px solid #1f2933;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* ========================================
+   Responsive Design (kinda basic)
+   ======================================== */
+
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .nav a {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+  
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+  
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
